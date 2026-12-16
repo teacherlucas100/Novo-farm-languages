@@ -1,0 +1,52 @@
+学生园地 · Farm Languages — app único (v7) — guia para o Hostinger
+=====================================================================
+
+O que é
+- Um site estático (HTML + JavaScript + áudio). Não precisa de PHP, banco de dados nem Node.
+- Entrada única: index.html. Tela de boas-vindas → seletor com 4 cursos:
+  · Para chineses (interface em chinês): 英语 (curso-en.html) e 葡萄牙语 (curso-pt.html)
+  · Para brasileiros (interface em português): Inglês (curso-en-br.html) e Mandarim (curso-zh-br.html)
+- Só o curso escolhido é baixado (3 a 5 MB, comprimido pelo servidor fica bem menor).
+
+Menu inicial (primeira tela depois da boas-vindas)
+- É uma página só, com rolagem para baixo, fundo da fazenda (muda no tema escuro) e botões de atalho fixos no topo: Início, Cursos, Método, Valores, App, Sobre, Contato. O atalho da seção em que o aluno está fica destacado.
+- Cursos com bandeiras (EUA, China e Brasil), método (Plante, Regue, Colha), valores em destaque (por aula e mensal; tocar num valor leva à mensagem já com o plano), pedido de acesso ao app pelo WhatsApp, sua bio e a cena "uma cena que me move".
+- Valores: edite tools/shell/config.json (ou window.FARM_CFG no index.html publicado).
+- Quem já escolheu um curso entra direto nele. Ao abrir um curso aparece uma tela de carregamento estilo jogo (barra, dicas e panda).
+- O app não tem música de fundo (o som dos cliques continua; dá para desligar no menu do curso). O seletor tem o botão "Início" para voltar ao menu.
+- Links diretos: seusite.com/pasta/#cursos, #metodo, #valores, #app, #sobre, #mensagem, #menu.
+
+Preencher os valores e trocar contatos
+- Abra index.html num editor de texto e procure window.FARM_CFG=. Ali ficam o WhatsApp, o Instagram e os preços.
+- Em "precos" ficam os planos de cada aula: "duracao", "aula" (preço por aula) e "mensal" (plano mensal), em reais.
+  Hoje: inglês particular 1 hora R$ 50 / R$ 200 e 30 minutos R$ 25 / R$ 100; em grupo 1 hora R$ 35 / R$ 140; mandarim 1 hora R$ 25 / R$ 100.
+  Para mudar, troque os números. Se um valor for null, aparece "Sob consulta".
+- Se você mantém o código-fonte: edite tools/shell/config.json e rode python3 -I tools/junto_build.py.
+- Observação: "pedir acesso" é um pedido pelo WhatsApp; o app não tem senha. Quem tem o endereço consegue abrir.
+
+Subir no Hostinger (hPanel)
+1. Websites → seu site → Gerenciador de arquivos → abra public_html
+   (ou crie uma pasta, ex.: public_html/farm, para o app ficar em seusite.com/farm/).
+2. Envie farm-languages-app-codigo.zip e clique com o botão direito → Extrair.
+   O index.html e o arquivo .htaccess ficam na pasta escolhida.
+   Se o .htaccess não aparecer, ative "mostrar arquivos ocultos" no Gerenciador.
+3. (Recomendado) Envie as partes de áudio (audio-en-01.zip … audio-zh-04.zip) para a MESMA pasta e extraia cada uma.
+   Elas criam a pasta audio/ sozinhas. São cerca de 27 mil arquivos pequenos: confira o limite de inodes do seu plano
+   em Hospedagem → Uso de recursos.
+4. Ative o SSL gratuito (Websites → SSL). O app só funciona direito com https:// (service worker, microfone, instalar na tela inicial).
+5. Abra o endereço no celular e escolha um curso. Teste: toque no 🔊 de uma palavra.
+
+Sem a pasta audio/
+- Tudo funciona. O som cai para a voz natural baixada no primeiro uso (Piper, do Hugging Face) ou para a voz do aparelho.
+- Com a pasta audio/ a gravação toca na hora e funciona sem internet depois da primeira vez.
+
+Atualizar depois
+- Troque os arquivos na pasta e aumente o número V (hoje V='7') em index.html e sw.js. Assim os alunos recebem a versão nova.
+- index.html, sw.js e o manifesto nunca ficam presos no cache (veja .htaccess).
+
+Progresso dos alunos
+- É salvo no próprio aparelho (localStorage), por curso. Não há conta nem servidor; trocar de aparelho começa do zero.
+
+Observações
+- Os cursos para brasileiros são as versões originais do Portal do Aluno.
+- Os recursos de voz natural usam cdn.jsdelivr.net e huggingface.co; o aluno precisa de internet só na primeira vez.
